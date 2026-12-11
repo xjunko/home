@@ -2,8 +2,7 @@
 import { SITE_TAGLINE, SITE_TITLE, YEAR } from "../const";
 ---
 
-<div class="website-container center-container"></div>
-<div id="intro" class="window">
+<aside id="intro" class="window kf-nav">
   <div class="window-title">
     <a href="https://www.youtube.com/watch?v=9QLT1Aw_45s">
       <p>{SITE_TAGLINE}</p>
@@ -11,21 +10,254 @@ import { SITE_TAGLINE, SITE_TITLE, YEAR } from "../const";
   </div>
 
   <div class="window-header">
-    <h1 id="domain">
-      {SITE_TITLE}
-      <a style="font-size: 16px; margin:0;padding:0;">[{YEAR}]</a>
-    </h1>
-
-    <a href="https://www.youtube.com/channel/UCQ1U65-CQdIoZ2_NA4Z4F7A">
+    <a
+      class="kf-nav-char-link"
+      href="https://www.youtube.com/channel/UCQ1U65-CQdIoZ2_NA4Z4F7A"
+    >
       <img id="char" src="/imgs/kafu-header.webp" alt="kafu-header" />
     </a>
 
-    <div class="window-button">
-      <a href="/">home</a>
-      <a href="/about">about</a>
-      <a href="/blog">blog</a>
-      <a href="/channel">@chan</a>
-      <a href="/net">net</a>
-    </div>
+    <h1 id="domain">{SITE_TITLE}</h1>
+    <a class="kf-nav-year">[{YEAR}]</a>
   </div>
-</div>
+
+  <nav class="window-button">
+    <a href="/">home</a>
+    <a href="/about">about</a>
+    <a href="/blog">blog</a>
+    <a href="/channel">@chan</a>
+    <a href="/net">net</a>
+  </nav>
+
+  <img id="standee" src="/imgs/kafu-standee.webp" alt="kafu-standee" />
+</aside>
+
+<!-- activates the button on the page we're on, sorry no-js peeps, the css-only logic for this is too stupid to maintain -->
+<script>
+  document
+    .querySelectorAll<HTMLAnchorElement>(".window-button a")
+    .forEach((link) => {
+      if (link.pathname === window.location.pathname) {
+        link.classList.add("activated");
+      }
+    });
+</script>
+
+<style>
+  #standee {
+    position: absolute;
+    transform: translateY(50%) translateX(-25%);
+    z-index: 9999999;
+    width: auto;
+    pointer-events: none;
+    height: 350px;
+  }
+
+  .kf-nav {
+    position: sticky;
+    top: 10px;
+    align-self: flex-start;
+    flex: 0 0 168px;
+    width: 168px;
+    max-height: calc(100vh - 20px);
+    overflow: visible;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "title header"
+      "title buttons";
+  }
+
+  .kf-nav > .window-title {
+    grid-area: title;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .kf-nav .window-title p {
+    margin: 0;
+    padding: 8px 4px;
+    border-bottom: none;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg) translateY(181px);
+    text-align: left;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .kf-nav .window-header {
+    grid-area: header;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+  }
+
+  .kf-nav .window-header #domain {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg) translateY(50px);
+    font-size: 44px;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .kf-nav .window-header .kf-nav-year {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg) translateY(105px) translateX(-28px);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    margin: 6px 0 0;
+    padding: 0;
+    color: var(--text-color-dark);
+  }
+
+  .kf-nav .window-header .kf-nav-char-link {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .kf-nav .window-header #char {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    object-position: center;
+    transform: scaleX(-1) rotate(90deg) translateX(-32px);
+  }
+
+  .kf-nav .window-button {
+    grid-area: buttons;
+    position: static;
+    width: 100%;
+    flex-direction: column;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .kf-nav .window-button a {
+    font-family: "Neue";
+    font-size: 18px;
+    padding: 7px 16px;
+    text-align: center;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .kf-nav .window-button a:first-child {
+    border-right: none;
+  }
+
+  .kf-nav .window-button a:last-child {
+    border-left: none;
+    border-bottom: none;
+  }
+
+  @media (max-width: 768px) {
+    #standee {
+      position: fixed;
+      bottom: -100px;
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    .kf-nav {
+      position: relative;
+      flex: none;
+      width: 100%;
+      max-height: none;
+      overflow: visible;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .kf-nav > .window-title {
+      display: block;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .kf-nav .window-title p {
+      writing-mode: horizontal-tb;
+      transform: none;
+      padding: 5px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .kf-nav .window-header {
+      position: relative;
+      height: 100px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0 6px;
+      padding: 0;
+    }
+
+    .kf-nav .window-header .kf-nav-char-link {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: auto;
+      height: 100px;
+      margin: 0;
+    }
+
+    .kf-nav .window-header #char {
+      width: auto;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .kf-nav .window-header #domain {
+      writing-mode: horizontal-tb;
+      transform: none;
+      font-size: 2rem;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .kf-nav .window-header .kf-nav-year {
+      writing-mode: horizontal-tb;
+      transform: none;
+      font-size: 16px;
+      margin: 0;
+      align-self: center;
+    }
+
+    .kf-nav .window-button {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      flex-direction: row-reverse;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .kf-nav .window-button a {
+      flex: 0 0 auto;
+      font-size: 16px;
+      padding: 6px 12px;
+      border-right: 1px solid var(--border-color);
+      border-bottom: none;
+    }
+
+    .kf-nav .window-button a:first-child {
+      border-right: none;
+    }
+
+    .kf-nav .window-button a:last-child {
+      border-left: 1px solid var(--border-color);
+    }
+  }
+</style>

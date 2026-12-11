@@ -1,32 +1,15 @@
 ---
-import { get_channel_posts } from "../lib/utils";
-import KFDate from "./core/KFDate.astro";
-import KFMarkdown from "./core/KFMarkdown.astro";
 import KFLastFMStatus from "./net/KFLastFMStatus.astro";
+import KfLatestChannelPost from "./net/KFLatestChannelPost.astro";
 
 const { isHomePage } = Astro.props;
-
-const recent_channel = await get_channel_posts().then((posts) => posts[0]);
-
 ---
 
-<div class="window">
-    <div class="window-title">
-        <p>@chan</p>
-    </div>
-
-    <div class="window-content post-latest">
-        <a>{recent_channel.data.author}</a> <KFDate date={recent_channel.data.date} />
-        <div class="post-latest-scroll">
-            <div class="post-latest-scroll-inner">
-                <KFMarkdown content={recent_channel.body ?? "No content available."}/>
-            </div>
-        </div>
-    </div>
-</div>
+<!-- latest channel post -->
+<!-- <KfLatestChannelPost /> -->
 
 <!-- lastfm status -->
- <KFLastFMStatus/>
+<!-- <KFLastFMStatus /> -->
 
 <!-- website link -->
 <div class="window">
@@ -44,10 +27,9 @@ const recent_channel = await get_channel_posts().then((posts) => posts[0]);
             <textarea
                 style="width: 100px; height: 31px;border: 1px solid var(--border-color);font-size: 11px;resize: none;"
                 readonly=""
-                >{
+            >{
                     `<a href="https://kafu.ovh" target="_blank"><img src="https://kafu.ovh/imgs/buttons/junko.png"/></a>`
-                }</textarea
-            >
+                }</textarea>
         </div>
 
         <div id="nekoweb" style="text-align: center; padding-top: 8px;">
@@ -62,14 +44,15 @@ const recent_channel = await get_channel_posts().then((posts) => posts[0]);
             <iframe
                 src="https://nekoweb.org/frame/follow"
                 width="170"
-                height="28"></iframe>
+                height="28"
+            ></iframe>
         </div>
     </div>
 </div>
 
 <!-- we only show the full-sidebar on homepage -->
-{
-    isHomePage ? (
+{isHomePage ? (
+    <>
         <div class="window">
             <div class="window-title">
                 <p>piclog</p>
@@ -84,15 +67,20 @@ const recent_channel = await get_channel_posts().then((posts) => posts[0]);
                 </a>
             </div>
         </div>
-        
+
         <div class="window">
             <div class="window-title">
                 <p> promotions </p>
             </div>
 
             <div class="window-content blacken" style="text-align: center;">
-                <iframe width="200" height="200" style="border:none;" src="https://dimden.neocities.org/navlink/"
-                    name="neolink"></iframe>
+                <iframe
+                    width="200"
+                    height="200"
+                    style="border:none;"
+                    src="https://dimden.neocities.org/navlink/"
+                    name="neolink"
+                ></iframe>
             </div>
         </div>
 
@@ -101,15 +89,19 @@ const recent_channel = await get_channel_posts().then((posts) => posts[0]);
                 <p>webtiles</p>
             </div>
 
-            <div class="window-content blacken" style="height: 210px; text-align: center; overflow: hidden;">
-                <iframe src="https://webtiles.kicya.net/e/kafu.nekoweb.org" 
-                    width="250" 
-                    height="270" 
+            <div
+                class="window-content blacken"
+                style="height: 210px; text-align: center; overflow: hidden;"
+            >
+                <iframe
+                    src="https://webtiles.kicya.net/e/kafu.nekoweb.org"
+                    width="250"
+                    height="270"
                     frameborder="0"
                     style="border:none;scale:0.75; position: absolute;left: -20px;top: -30px;"
-                    >
+                >
                 </iframe>
             </div>
         </div>
-    ) : null
-}
+    </>
+) : null}

@@ -122,7 +122,12 @@ body {
 	border-left: 1px solid var(--border-color);
 }
 
-.window-button a:hover {
+.window-button a:not(.activated):hover {
+	background-color: var(--background-color-window-hover);
+	color: var(--text-color-light);
+}
+
+.window-button a.activated {
 	background-color: var(--background-color-window-hover);
 	color: var(--text-color-light);
 }
@@ -131,6 +136,26 @@ body {
 .website-no-grid {
 	padding-top: 32px;
 	display: block;
+}
+
+/* ===== Site Layout ===== */
+@media (min-width: 769px) {
+	body:has(.site-layout) {
+		width: 1084px;
+	}
+}
+
+.site-layout {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.site-layout>.website-grid,
+.site-layout>.website-no-grid {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-top: 0;
 }
 
 /* ===== Grid Layout ===== */
@@ -439,6 +464,16 @@ img[src*="#center"] {
 
 	#kafu-home {
 		display: none;
+	}
+
+	.site-layout {
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.site-layout>.website-grid,
+	.site-layout>.website-no-grid {
+		width: 100%;
 	}
 
 	.website-grid {

@@ -1,0 +1,25 @@
+---
+import { get_channel_posts } from "../../lib/utils";
+import KFDate from "../core/KFDate.astro";
+import KFMarkdown from "../core/KFMarkdown.astro";
+
+const recent_channel = await get_channel_posts().then((posts) => posts[0]);
+---
+
+<div class="window">
+    <div class="window-title">
+        <p>@chan</p>
+    </div>
+
+    <div class="window-content post-latest">
+        <a>{recent_channel.data.author}</a>{" "}
+        <KFDate date={recent_channel.data.date} />
+        <div class="post-latest-scroll">
+            <div class="post-latest-scroll-inner">
+                <KFMarkdown
+                    content={recent_channel.body ?? "No content available."}
+                />
+            </div>
+        </div>
+    </div>
+</div>
