@@ -31,9 +31,9 @@ const { author, date, slug, tagline, title, description, tags } = Astro.props;
             <span><KFDate date={date} /></span>
           </a>
           <h3 id="blog-caption">{title}</h3>
-          <p id="blog-content">
+          <div id="blog-content">
             <slot />
-          </p>
+          </div>
         </div>
       </div>
     </div>
