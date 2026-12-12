@@ -20,62 +20,62 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       name: "フォニイ",
       artist: "ツミキ",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/phony.mp3",
+      path: "https://beatrice.kafu.ovh/raw/OxeZdJ.mpga",
     },
     {
       name: "きゅうくらりん",
       artist: "いよわ",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/kyu.mp3",
+      path: "https://beatrice.kafu.ovh/raw/ma0fXI.mpga",
     },
     {
       name: "エス",
       artist: "内緒のピアス",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/esu.mp3",
+      path: "https://beatrice.kafu.ovh/raw/8JONQt.mpga",
     },
     {
       name: "UFO(10th anniv.)",
       artist: "青屋夏生",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/ufo.mp3",
+      path: "https://beatrice.kafu.ovh/raw/r40ZPv.mpga",
     },
     {
       name: "プシ",
       artist: "r-906",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/pushi.mp3",
+      path: "https://beatrice.kafu.ovh/raw/ZBiWq1.mpga",
     },
     {
       name: "腐れ外道とチョコレゐト",
       artist: "PinocchioP",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/chocolate.mp3",
+      path: "https://beatrice.kafu.ovh/raw/CAcbji.mpga",
     },
     {
       name: "ゾイトロープ",
       artist: "youまん",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/zoetrope.mp3",
+      path: "https://beatrice.kafu.ovh/raw/PiJGTr.mpga",
     },
     {
       name: "マージナルソウル",
       artist: "youまん",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/marginal.mp3",
+      path: "https://beatrice.kafu.ovh/raw/ICBX2w.mpga",
     },
     {
       name: "パノプティコン",
       artist: "r-906",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/panopticon.mp3",
+      path: "https://beatrice.kafu.ovh/raw/vPqrn0.mpga",
     },
     {
       name: "メモリア",
       artist: "Aira",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/memoria.mp3",
+      path: "https://beatrice.kafu.ovh/raw/RFn6Tl.mpga",
     },
     {
       name: "RBF SYNDROME",
       artist: "omuomu",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/rbfsyndrome.mp3",
+      path: "https://beatrice.kafu.ovh/raw/hdEdcL.mpga",
     },
     {
       name: "夏 O 幻",
       artist: "死んだ眼球",
-      path: "https://us-east-1.tixte.net/uploads/hatsune-miku.has.rocks/summer.mp3",
+      path: "https://beatrice.kafu.ovh/raw/2ZPmw1.mpga",
     },
   ];
 
