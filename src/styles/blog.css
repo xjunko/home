@@ -1,5 +1,10 @@
 /* ===== Blog-specific ===== */
 
+/* Disable the big ass blog padding */
+.website-grid {
+	padding: 0;
+}
+
 /* Window Spacing */
 .website-grid.website-blog div#content div.window {
 	margin-bottom: 24px;
