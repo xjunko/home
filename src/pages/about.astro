@@ -10,6 +10,8 @@ import KFWebButtons from "../components/net/KFWebButtons.astro";
 import KFBuildInfo from "../components/core/KFBuildInfo.astro";
 import KFMusicPlayer from "../components/core/KFMusicPlayer.astro";
 
+import { CHANGELOGS } from "../changelog";
+
 const title = "about";
 const description = "about me.";
 ---
@@ -228,73 +230,106 @@ const description = "about me.";
 
                 <!-- website info -->
                 <br />
-                <h2 class="edgy" style="margin: 0">
-                  built with
-                </h2>
-                <div class="window">
-                  <div class="window-content">
-                    <p>
+                <div class="grid">
+                  <!-- left -->
+                  <div class="border">
+                    <h2 class="edgy" style="margin: 0">
+                      built with
+                    </h2>
+                    <div class="window-content">
                       <p>
-                        This website were made using{" "}
-                        <a href="https://vscodium.com/">VSCodium</a>, using{" "}
-                        <a href="https://astro.build/">Astro</a>; source code is
-                        available
-                        <a href="https://github.com/xjunko/home">[here]</a>.
-                        <br />
-                        <KFBuildInfo />
+                        <p>
+                          This website were made using{" "}
+                          <a href="https://vscodium.com/">VSCodium</a>, using{" "}
+                          <a href="https://astro.build/">Astro</a>; source code
+                          is available
+                          <a href="https://github.com/xjunko/home">[here]</a>.
+                          <br />
+                          <KFBuildInfo />
+                        </p>
+                        <h3 id="fonts">fonts</h3>
+                        <ul>
+                          <li>
+                            <a href="https://github.com/TakWolf/ark-pixel-font/releases">
+                              Ark Pixel
+                            </a>{" "}
+                            by <a href="https://github.com/TakWolf">@TakWolf</a>
+                          </li>
+                          <li>
+                            <a href="https://www.myfonts.com/pages/linotype-neue-haas-grotesk">
+                              Neue Haas Grotesk
+                            </a>{" "}
+                            by Linotype
+                          </li>
+                          <li>
+                            <a href="https://terminus-font.sourceforge.net/">
+                              Terminus
+                            </a>{" "}
+                            by Kevin Dresser (?)
+                          </li>
+                        </ul>
+                        <h3 id="arts">arts</h3>
+                        <ul>
+                          <li>
+                            <a href="https://cevio.fandom.com/wiki/KAFU">
+                              Header Kafu
+                            </a>{" "}
+                            by PALOW.
+                          </li>
+                          <li>
+                            <a href="https://www.pixiv.net/en/artworks/117194838">
+                              Home Kafu
+                            </a>{" "}
+                            by{" "}
+                            <a href="https://www.pixiv.net/en/users/93735034">
+                              落島
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://dowman-s.tumblr.com/post/145993340985">
+                              Ononoki Index
+                            </a>{" "}
+                            by{" "}
+                            <a href="https://dowman-s.tumblr.com/">dowman-s</a>
+                          </li>
+                          <li>
+                            Araragi, Nadeko, Manga cover from the{" "}
+                            <a href="https://mangadex.org/title/4265c437-7d57-4d31-9b1d-0e574a07b7b7/bakemonogatari">
+                              Monogatari series
+                            </a>
+                          </li>
+                        </ul>
                       </p>
-                      <h3 id="fonts">fonts</h3>
-                      <ul>
-                        <li>
-                          <a href="https://github.com/TakWolf/ark-pixel-font/releases">
-                            Ark Pixel
-                          </a>{" "}
-                          by <a href="https://github.com/TakWolf">@TakWolf</a>
-                        </li>
-                        <li>
-                          <a href="https://www.myfonts.com/pages/linotype-neue-haas-grotesk">
-                            Neue Haas Grotesk
-                          </a>{" "}
-                          by Linotype
-                        </li>
-                        <li>
-                          <a href="https://terminus-font.sourceforge.net/">
-                            Terminus
-                          </a>{" "}
-                          by Kevin Dresser (?)
-                        </li>
-                      </ul>
-                      <h3 id="arts">arts</h3>
-                      <ul>
-                        <li>
-                          <a href="https://cevio.fandom.com/wiki/KAFU">
-                            Header Kafu
-                          </a>{" "}
-                          by PALOW.
-                        </li>
-                        <li>
-                          <a href="https://www.pixiv.net/en/artworks/117194838">
-                            Home Kafu
-                          </a>{" "}
-                          by{" "}
-                          <a href="https://www.pixiv.net/en/users/93735034">
-                            落島
-                          </a>
-                        </li>
-                        <li>
-                          <a href="https://dowman-s.tumblr.com/post/145993340985">
-                            Ononoki Index
-                          </a>{" "}
-                          by <a href="https://dowman-s.tumblr.com/">dowman-s</a>
-                        </li>
-                        <li>
-                          Araragi, Nadeko, Manga cover from the{" "}
-                          <a href="https://mangadex.org/title/4265c437-7d57-4d31-9b1d-0e574a07b7b7/bakemonogatari">
-                            Monogatari series
-                          </a>
-                        </li>
-                      </ul>
-                    </p>
+                    </div>
+                  </div>
+
+                  <!-- right -->
+                  <div class="border">
+                    <h2 class="edgy" style="margin: 0">
+                      changelogs
+                    </h2>
+                    <div
+                      class="window-content"
+                      style="max-height: 300px;overflow:scroll"
+                    >
+                      {CHANGELOGS.map((it) => (
+                        <>
+                          <h3>{it.date}</h3>
+                          <ul>
+                            <li>
+                              {it.description}
+                              {it.changes && (
+                                <ul>
+                                  {it.changes.map((change) => (
+                                    <li>{change}</li>
+                                  ))}
+                                </ul>
+                              )}
+                            </li>
+                          </ul>
+                        </>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
