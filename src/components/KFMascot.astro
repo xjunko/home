@@ -24,7 +24,7 @@ const { mascot } = Astro.props;
 {mascot === "ononoki" && (
   <div
     id="ononoki"
-    style="position: fixed;left: 0px;bottom: -10px;z-index: -1;"
+    style="position: fixed;right: 0px;bottom: -10px;z-index: -1;transform: scaleX(-1);"
   >
     <img src="/imgs/backgrounds/ononoki.webp" alt="Ononoki" height="450px" />
   </div>
@@ -33,14 +33,26 @@ const { mascot } = Astro.props;
 {mascot === "araragi" && (
   <div
     id="araragi"
-    style="position: fixed;left: 0px;bottom: -32px;z-index: -1;"
+    style="position: fixed;right: 0px;bottom: -32px;z-index: -1; transform: scaleX(-1);"
   >
     <img src="/imgs/backgrounds/araragi.webp" alt="Araragi" height="400px" />
   </div>
 )}
 
 {mascot === "nadeko" && (
-  <div id="nadeko" style="position: fixed;left: 0px;bottom: 0px;z-index: -1;">
+  <div
+    id="nadeko"
+    style="position: fixed;right: 0px;bottom: -16px;z-index: -1; transform: scaleX(-1);"
+  >
     <img src="/imgs/backgrounds/nadeko.webp" alt="Nadeko" height="400px" />
+  </div>
+)}
+
+{mascot === "hanekawa" && (
+  <div
+    id="hanekawa"
+    style="position: fixed;right: 0px;bottom: -16px;z-index: -1; transform: scaleX(-1);"
+  >
+    <img src="/imgs/backgrounds/hanekawa.webp" alt="Hanekawa" height="500px" />
   </div>
 )}

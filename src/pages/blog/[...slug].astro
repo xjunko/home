@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import KFBlogPost from "../../layouts/KFBlogPost.astro";
 import { get_blog_posts } from "../../lib/utils";
 import type { BlogEntries } from "../../types";
+import KFMascot from "../../components/KFMascot.astro";
 
 export async function getStaticPaths() {
 	const posts = await get_blog_posts();
@@ -19,5 +20,7 @@ const { Content } = await render(post);
 ---
 
 <KFBlogPost {...post.data}>
-  <Content />
+	<Content />
 </KFBlogPost>
+
+<KFMascot mascot="hanekawa" />
