@@ -30,6 +30,7 @@ jobs:
           cp -r net/ public/
           cp -r scripts/ public/
           cp -r static/ public/
+          cp nekoweb/elementsv2.css public/elements.css
           ls public/
 
       - name: Neocities
